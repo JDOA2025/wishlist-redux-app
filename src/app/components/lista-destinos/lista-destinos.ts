@@ -1,6 +1,5 @@
 import { Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { FormDestinoViajeComponent } from '../form-destino-viaje/form-destino-viaje';
 import { DestinoViajeComponent } from '../destino-viaje/destino-viaje';
 
 
@@ -9,7 +8,7 @@ import { DestinoViajeComponent } from '../destino-viaje/destino-viaje';
   standalone: true,
   imports: [
     CommonModule,
-    FormDestinoViajeComponent,
+   
     DestinoViajeComponent 
   ],
   templateUrl: './lista-destinos.html'
