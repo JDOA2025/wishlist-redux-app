@@ -1,0 +1,12 @@
+<div>
+  <h5>{{ destino.nombre }}</h5>
+
+  <p class="text-muted">{{ destino.url }}</p>
+
+  <p>
+    <strong>Votos:</strong> {{ destino.votes || 0 }}
+  </p>
+
+  <button class="btn btn-success me-2" (click)="voteUp()">👍</button>
+  <button class="btn btn-danger" (click)="voteDown()">👎</button>
+</div>

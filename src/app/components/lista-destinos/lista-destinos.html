@@ -1,0 +1,34 @@
+<div class="container mt-4">
+
+  <h2 class="mb-3">Lista de destinos</h2>
+
+  
+  <div class="mb-3">
+    <input #nombre class="form-control mb-2" placeholder="Nombre del destino">
+    <input #url class="form-control mb-2" placeholder="URL del destino">
+
+    <button class="btn btn-primary"
+      (click)="agregarDestino({nombre: nombre.value, url: url.value})">
+      Agregar destino
+    </button>
+  </div>
+
+  <hr>
+
+  <div *ngIf="destinos.length === 0" class="alert alert-warning">
+    No hay destinos aún
+  </div>
+
+  
+  <ul class="list-group mb-3">
+    <li class="list-group-item" *ngFor="let d of destinos">
+      {{ d.nombre }}
+    </li>
+  </ul>
+
+ 
+  <div *ngFor="let d of destinos">
+    <app-destino-viaje [destino]="d"></app-destino-viaje>
+  </div>
+
+</div>

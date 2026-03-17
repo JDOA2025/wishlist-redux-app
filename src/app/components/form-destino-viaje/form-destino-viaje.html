@@ -1,0 +1,27 @@
+<form [formGroup]="form">
+
+  <div>
+    <input type="text" formControlName="nombre" placeholder="Nombre del destino">
+
+    <div *ngIf="form.get('nombre')?.hasError('required') && form.get('nombre')?.touched">
+      El nombre es obligatorio
+    </div>
+  </div>
+
+  <div>
+    <input type="text" formControlName="url" placeholder="URL del destino">
+
+    <div *ngIf="form.get('url')?.hasError('required') && form.get('url')?.touched">
+      La URL es obligatoria
+    </div>
+
+    <div *ngIf="form.get('url')?.hasError('invalidUrl') && form.get('url')?.touched">
+      La URL debe contener "http"
+    </div>
+  </div>
+
+  <button (click)="agregar()" [disabled]="form.invalid">
+    Agregar destino
+  </button>
+
+</form>
